@@ -31,20 +31,20 @@ h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--serif);line-height:1.1;fon
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: clamp(328px, 33.33vw, 640px);
-  padding: 32px 10px clamp(88px, 8.5vw, 170px);
+  min-height: max(350px, 33.333vw);
+  padding: max(67px, 6vw) 10px max(100px, 9.25vw);
   background:
-    radial-gradient(ellipse 33% 57% at 50% 43%,
-      #fff6e6e6 0%, #fff6e6b8 43%, transparent 100%),
-    url("assets/wildflower-meadow.webp") center bottom / cover no-repeat;
+    radial-gradient(ellipse 32% 36% at 50% 47%,
+      #fff6e680 0%, #fff6e64d 43%, transparent 100%),
+    url("assets/wildflower-meadow.webp?v=party") center bottom / cover no-repeat;
 }
 @media (max-width: 560px) {
   .mast {
     min-height: max(340px, 100vw);
-    padding: 12vw 10px 27vw;
+    padding: 19vw 10px 28vw;
     background:
-      radial-gradient(ellipse 54% 34% at 50% 44%, #fff6e680 55%, transparent),
-      url("assets/wildflower-meadow-mobile.webp") center bottom / cover no-repeat;
+      radial-gradient(ellipse 50% 30% at 50% 47%, #fff6e680 55%, transparent),
+      url("assets/wildflower-meadow-mobile.webp?v=party") center bottom / cover no-repeat;
   }
   .mast h1 {font-size: min(21vw, 106px)}
   .mast .date {font-size: min(22px, 4.8vw)}
