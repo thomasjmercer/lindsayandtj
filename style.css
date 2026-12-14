@@ -14,6 +14,7 @@ h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--serif);line-height:1.1;fon
 }
 .attire h2 {grid-column: 1 / -1}
 .attire .time, .attire h3 {text-wrap: balance}
+.attire .time + h3 {margin-top: 0}
 .attire img {
   display: block;
   width: min(80%, 270px);
@@ -24,6 +25,70 @@ h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--serif);line-height:1.1;fon
 @media (max-width: 660px) {
   .attire {grid-template-columns: 1fr}
   .attire img {width: min(75%, 230px)}
+}
+
+/* The two illustrations share a row so both dress codes start at the same height. */
+@media (min-width: 661px) {
+  .attire > div {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .attire img {align-self: center}
+}
+.inspiration {
+  display: block;
+  max-width: 350px;
+  margin: 0 auto 20px;
+  font: 600 15px/1.5 var(--sans);
+  color: var(--rose);
+  text-underline-offset: .25em;
+}
+.inspiration img {margin-bottom: 6px}
+.inspiration:hover {color: var(--pine)}
+.inspiration span[aria-hidden] {display: inline-block; font-size: 1.2em}
+#saturday-inspiration {
+  padding: 0;
+  border: 0;
+  max-width: 94vw;
+  max-height: 96vh;
+  max-height: 96dvh;
+  color: var(--pine);
+  background: var(--paper);
+}
+#saturday-inspiration:not([open]) {display: none}
+#saturday-inspiration::backdrop {background: rgb(16 31 23 / 80%)}
+body:has(#saturday-inspiration[open]) {overflow: hidden}
+#saturday-inspiration form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 16px;
+  font: 600 14px var(--sans);
+}
+#saturday-inspiration button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px;
+  min-height: 48px;
+  background: transparent;
+  border: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+#saturday-inspiration button:focus-visible {outline: 2px solid var(--rose); outline-offset: -4px}
+#saturday-inspiration button span {font-size: 24px}
+#saturday-inspiration img {
+  display: block;
+  width: auto;
+  max-width: min(94vw, 720px);
+  height: auto;
+  max-height: calc(96vh - 48px);
+  max-height: calc(96dvh - 48px);
+  object-fit: contain;
 }
 
 /* Keep the invitation legible over the watercolor at every screen size. */
