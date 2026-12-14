@@ -28,3 +28,43 @@ h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--serif);line-height:1.1;fon
   .attire {grid-template-columns: 1fr}
   .attire img {width: min(75%, 230px)}
 }
+
+/* Paired wildflowers frame the invitation and the foot of each guest page. */
+main, .mast {position: relative}
+.mast {--flowers: min(24vw, 310px)}
+.mast::before, .pages::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: auto 0 0;
+  height: var(--flowers);
+  background:
+    url("assets/garden-left.webp") left bottom / auto 100% no-repeat,
+    url("assets/garden-right.webp") right bottom / auto 100% no-repeat;
+}
+.mast::before {bottom: -19%}
+.pages {
+  --flowers: min(16vw, 245px);
+  padding-bottom: 90px;
+}
+.intro {
+  padding-right: min(26%, 260px);
+  background: url("assets/wildflower-posy.webp") right center / min(24%, 230px) auto no-repeat;
+}
+@media (max-width: 1250px) {
+  .pages {padding-bottom: var(--flowers)}
+}
+@media (max-width: 660px) {
+  .intro {
+    padding-right: 0;
+    background-size: min(22%, 100px) auto;
+    background-position: right 24px;
+  }
+  .intro h1 {
+    font-size: clamp(32px, 9vw, 48px);
+    max-width: 77%;
+  }
+  .mast::before {bottom: -26%}
+  .date {font-size: min(22px, 5.6vw)}
+  .pages {--flowers: 28vw}
+}
