@@ -9,3 +9,22 @@ h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--serif);line-height:1.1;fon
 .guest-map {grid-column:1/-1; width:100%; margin:0}
 .guest-map a {display:block; color:var(--pine); font:600 15px/1.5 var(--sans)}
 .guest-map img {width:100%; height:auto; margin-bottom:8px}
+
+.attire {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 6%;
+  text-align: center;
+}
+.attire h2 {grid-column: 1 / -1}
+.attire .time, .attire h3 {text-wrap: balance}
+.attire img {
+  display: block;
+  width: min(80%, 270px);
+  height: auto;
+  margin: 0 auto 20px;
+}
+.attire h3 + p {max-width: 44ch; margin-inline: auto; text-wrap: pretty}
+@media (max-width: 660px) {
+  .attire {grid-template-columns: 1fr}
+  .attire img {width: min(75%, 230px)}
+}
