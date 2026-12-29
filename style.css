@@ -115,7 +115,22 @@ body:has(#saturday-inspiration[open]) {overflow: hidden}
   .mast .date {font-size: min(22px, 4.8vw)}
 }
 
-/* Paired wildflowers at the foot of the guest pages. */
+/* Each guest page has a matching bouquet and two corner sprays. */
+.weekend {
+  --bouquet: url("assets/wildflower-posy.webp");
+  --left-spray: url("assets/garden-left.webp");
+  --right-spray: url("assets/garden-right.webp");
+}
+.travel {
+  --bouquet: url("assets/travel-posy.webp");
+  --left-spray: url("assets/travel-left.webp");
+  --right-spray: url("assets/travel-right.webp");
+}
+.guide {
+  --bouquet: url("assets/guide-posy.webp");
+  --left-spray: url("assets/guide-left.webp");
+  --right-spray: url("assets/guide-right.webp");
+}
 main {position: relative}
 .pages::after {
   content: "";
@@ -123,9 +138,10 @@ main {position: relative}
   pointer-events: none;
   inset: auto 0 0;
   height: var(--flowers);
+  mix-blend-mode: multiply;
   background:
-    url("assets/garden-left.webp") left bottom / auto 100% no-repeat,
-    url("assets/garden-right.webp") right bottom / auto 100% no-repeat;
+    var(--left-spray) left bottom / auto 100% no-repeat,
+    var(--right-spray) right bottom / auto 100% no-repeat;
 }
 .pages {
   --flowers: min(16vw, 245px);
@@ -133,7 +149,8 @@ main {position: relative}
 }
 .intro {
   padding-right: min(26%, 260px);
-  background: url("assets/wildflower-posy.webp") right center / min(24%, 230px) auto no-repeat;
+  background: var(--paper) var(--bouquet) right center / min(24%, 230px) auto no-repeat;
+  background-blend-mode: multiply;
 }
 @media (max-width: 1250px) {
   .pages {padding-bottom: var(--flowers)}
